@@ -53,40 +53,15 @@ class Config:
     
     # Path properties
     @property
-    def data_dir(self) -> Path:
-        """Get the data directory path."""
-        return Path(self.config["paths"]["data_dir"])
-    
-    @property
-    def raw_dir(self) -> Path:
-        """Get the raw data directory path."""
-        return Path(self.config["paths"]["raw_dir"])
-    
-    @property
-    def interim_dir(self) -> Path:
-        """Get the interim data directory path."""
-        return Path(self.config["paths"]["interim_dir"])
-    
-    @property
-    def processed_dir(self) -> Path:
-        """Get the processed data directory path."""
-        return Path(self.config["paths"]["processed_dir"])
-    
-    @property
     def swot_dir(self) -> Path:
         """Get the SWOT data directory path."""
         return Path(self.config["paths"]["swot_dir"])
-    
-    @property
-    def alpod_dir(self) -> Path:
-        """Get the ALPOD data directory path."""
-        return Path(self.config["paths"]["alpod_dir"])
-    
+
     @property
     def vector_file(self) -> Path:
         """Get the vector file path."""
         return Path(self.config["paths"]["vector_file"])
-    
+
     @property
     def output_dir(self) -> Path:
         """Get the output directory path."""

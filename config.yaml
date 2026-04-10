@@ -1,11 +1,7 @@
 paths:
-  data_dir: "/Users/ericlevenson/University of Oregon Dropbox/Eric Levenson/SWOT" # working directory
-  raw_dir: ${paths.data_dir}/data/raw 
-  interim_dir: ${paths.data_dir}/data/interim
-  processed_dir: ${paths.data_dir}/data/processed
-  swot_dir: ${paths.raw_dir}/pixel_clouds/petersville_pixc # Directory for SWOT data (either raster or PIXC)
-  vector_file: ${paths.raw_dir}/prior_shapefiles/alpod/petersville_ALPOD.shp
-  output_dir: ${paths.interim_dir}/pixelcloud_timeseries/petersville
+  swot_dir: /path/to/swot/data          # Directory containing SWOT .nc files (PIXC or Raster)
+  vector_file: /path/to/shapefile.shp   # Shapefile with waterbody polygons
+  output_dir: /path/to/output           # Where results (CSVs, plots) will be saved
 
 processing:
   id_field: id
