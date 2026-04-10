@@ -1,24 +1,24 @@
 paths:
-  swot_dir: /Users/ericlevenson/Dropbox/science/phd/SWOT/custom_waterbodies/data/swot_data/       # Directory containing SWOT .nc files (PIXC or Raster)
-  vector_file: /Users/ericlevenson/Dropbox/science/phd/SWOT/custom_waterbodies/data/vector/Marchant_Lakes.shp   # Shapefile with waterbody polygons
-  output_dir: /Users/ericlevenson/Dropbox/science/phd/SWOT/custom_waterbodies/data/output/     # Where results (CSVs, plots) will be saved
+  swot_dir: /path/to/swot/data/     # Directory containing SWOT .nc files (PIXC or Raster), or where they'll be stored if downloaded
+  vector_file: /path/to/shapefile.shp   # Shapefile with waterbody polygons
+  output_dir: /path/to/output/     # Where results (CSVs, plots) will be saved
 
 processing:
-  id_field: id
-  # Choose data product to process: SWOT_L2_HR_RASTER_2.0 or SWOT_L2_HR_PIXC_2.0 or D
+  id_field: id # attribute for waterbody ids (e.g., lake_id or reach_id)
+  # Choose data product to process: SWOT_L2_HR_RASTER_2.0 or SWOT_L2_HR_PIXC_2.0 or SWOT_L2_HR_PIXC_D
   data_product: SWOT_L2_HR_PIXC_D
-  is_data_predownloaded: false # true means you have the data, false means go get it
-  produce_time_series: true # or false to just use this as a data downloader
+  is_data_predownloaded: false # true means you have the data, false means it will be downloaded
+  produce_time_series: true # false to just use this as a data downloader
   
   # Temporal range for downloads only
   temporal_range:
-    start_date: '2026-01-15'
-    end_date: '2026-01-30'
+    start_date: '2025-07-15'
+    end_date: '2025-07-30'
     excluded_months:   # Exclude May through September
   
   # PIXC-specific processing settings
   pixc_settings:
-    feature_ids:   # Features to process (empty means all)
+    feature_ids:  [590901] # List of Features to process (empty means all)
     include_dark_water: true
     remove_outliers: true ## remove pixels 1.5 * IQR
     elevation_min:   # Minimum elevation to include (meters) - can be null
