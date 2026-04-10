@@ -42,7 +42,7 @@ def main():
     
     if data_product == "SWOT_L2_HR_RASTER_2.0":
         logger.info(f"Processing raster data from: {data_dir}")
-    elif data_product == "SWOT_L2_HR_PIXC_2.0":
+    elif data_product in ("SWOT_L2_HR_PIXC_2.0", "SWOT_L2_HR_PIXC_D"):
         logger.info(f"Processing pixel cloud data from: {data_dir}")
     else:
         logger.error(f"Unsupported data product: {data_product}")
@@ -120,7 +120,7 @@ def main():
             logger.error(f"Error during raster processing: {str(e)}")
             raise
             
-    elif data_product == "SWOT_L2_HR_PIXC_2.0":
+    elif data_product in ("SWOT_L2_HR_PIXC_2.0", "SWOT_L2_HR_PIXC_D"):
         # Process pixel cloud data
         logger.info("Processing SWOT pixel cloud data...")
         

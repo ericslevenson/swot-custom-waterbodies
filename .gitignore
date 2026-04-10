@@ -5,6 +5,7 @@ __pycache__/
 .env
 
 # Data files
+/data/
 *.nc
 *.h5
 *.hdf5

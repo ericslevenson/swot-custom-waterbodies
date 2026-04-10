@@ -1,7 +1,7 @@
 paths:
-  swot_dir: /path/to/swot/data          # Directory containing SWOT .nc files (PIXC or Raster)
-  vector_file: /path/to/shapefile.shp   # Shapefile with waterbody polygons
-  output_dir: /path/to/output           # Where results (CSVs, plots) will be saved
+  swot_dir: /Users/ericlevenson/Dropbox/science/phd/SWOT/custom_waterbodies/data/swot_data/       # Directory containing SWOT .nc files (PIXC or Raster)
+  vector_file: /Users/ericlevenson/Dropbox/science/phd/SWOT/custom_waterbodies/data/vector/Marchant_Lakes.shp   # Shapefile with waterbody polygons
+  output_dir: /Users/ericlevenson/Dropbox/science/phd/SWOT/custom_waterbodies/data/output/     # Where results (CSVs, plots) will be saved
 
 processing:
   id_field: id
@@ -12,8 +12,8 @@ processing:
   
   # Temporal range for downloads only
   temporal_range:
-    start_date: '2025-07-15'
-    end_date: '2025-09-30'
+    start_date: '2026-01-15'
+    end_date: '2026-01-30'
     excluded_months:   # Exclude May through September
   
   # PIXC-specific processing settings
