@@ -18,7 +18,6 @@ processing:
   
   # PIXC-specific processing settings
   pixc_settings:
-    process_by_feature: true  # Process one feature across all observations
     feature_ids:   # Features to process (empty means all)
     include_dark_water: true
     remove_outliers: true
