@@ -15,7 +15,7 @@ import pandas as pd
 
 project_root = Path(__file__).parent.parent
 sys.path.append(str(project_root))
-from core.config_pixelcloud_processor import Config
+from src.config_pixelcloud_processor import Config
 
 # Set up logging
 logging.basicConfig(level=logging.INFO)

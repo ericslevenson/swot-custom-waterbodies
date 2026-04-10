@@ -1,0 +1,13 @@
+numpy
+pandas
+geopandas
+xarray
+rasterio
+shapely
+scipy
+matplotlib
+tqdm
+rtree
+h5netcdf
+pyyaml
+earthaccess

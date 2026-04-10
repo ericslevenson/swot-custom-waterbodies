@@ -11,16 +11,14 @@ import geopandas as gpd
 import pandas as pd
 from typing import List
 
-# Add parent directory to Python path for imports
-project_root = Path(__file__).parent.parent.parent
-
-# Add project root to path so Python can find the modules
+# Add repo root to Python path for imports
+project_root = Path(__file__).parent.parent
 sys.path.append(str(project_root))
 
 # Import from packages
-from data_processing.custom_waterbodies.pixc_processor import process_pixc_directory
-from data_acquisition.swot_downloader import SWOTDownloader
-from core.config_pixelcloud_processor import Config  # Adjust if your config module name is different
+from src.pixc_processor import process_pixc_directory
+from src.swot_downloader import SWOTDownloader
+from src.config_pixelcloud_processor import Config
 
 # Set up logging
 logging.basicConfig(
@@ -32,7 +30,7 @@ logger = logging.getLogger(__name__)
 
 def main():
     # Load configuration
-    config_path = project_root / 'core' / 'config_pixelcloud_processor.yaml'  # Adjust path if needed
+    config_path = project_root / 'config.yaml'
     config = Config(str(config_path))
     
     # Which data product to process?
@@ -105,7 +103,7 @@ def main():
         logger.info("Processing SWOT raster data...")
         try:
             # Import the raster processor here if needed
-            from data_processing.custom_waterbodies.raster_processor import process_raster_directory
+            from src.raster_processor import process_raster_directory
             
             process_raster_directory(
                 swot_dir=data_dir,

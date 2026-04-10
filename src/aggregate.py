@@ -18,7 +18,7 @@ import warnings
 
 from scipy import interpolate
 
-from core.constants import AGG_CLASSES
+from src.constants import AGG_CLASSES
 FLOAT_EPS = sys.float_info.epsilon
 
 def simple(in_var, metric='mean', pcnt=68):

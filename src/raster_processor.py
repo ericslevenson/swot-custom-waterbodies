@@ -11,6 +11,7 @@ from pathlib import Path
 import logging
 from dataclasses import dataclass
 from tqdm import tqdm
+from src.raster_utils import get_raster_extent
 
 # Set up logging
 logging.basicConfig(level=logging.INFO)

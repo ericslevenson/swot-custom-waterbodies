@@ -21,12 +21,7 @@ from rtree import index
 from datetime import datetime
 from typing import List, Dict, Union, Optional, Tuple
 
-# Fix the import path to find aggregate.py in the same directory
-current_dir = Path(__file__).parent
-sys.path.insert(0, str(current_dir))
-
-# Import the aggregate functions from the same directory
-from aggregate import (
+from src.aggregate import (
     height_uncert_std, height_only, area_with_uncert, simple,
     height_with_uncerts, sig0_with_uncerts
 )
