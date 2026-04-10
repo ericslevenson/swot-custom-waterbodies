@@ -8,7 +8,7 @@ processing:
   # Choose data product to process: SWOT_L2_HR_RASTER_2.0 or SWOT_L2_HR_PIXC_2.0 or D
   data_product: SWOT_L2_HR_PIXC_D
   is_data_predownloaded: false # true means you have the data, false means go get it
-  produce_time_series: true # or false
+  produce_time_series: true # or false to just use this as a data downloader
   
   # Temporal range for downloads only
   temporal_range:
@@ -20,7 +20,7 @@ processing:
   pixc_settings:
     feature_ids:   # Features to process (empty means all)
     include_dark_water: true
-    remove_outliers: true
+    remove_outliers: true ## remove pixels 1.5 * IQR
     elevation_min:   # Minimum elevation to include (meters) - can be null
     elevation_max:  # Maximum elevation to include (meters) - can be null
   

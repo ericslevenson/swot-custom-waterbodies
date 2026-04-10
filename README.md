@@ -5,7 +5,7 @@ Process SWOT satellite data (Pixel Cloud or Raster products) for user-defined wa
 ## Features
 
 - **Pixel Cloud (PIXC) processing**: Extracts individual pixels within custom waterbody polygons, applies classification filtering, tide corrections, outlier removal, and computes uncertainty-aware aggregations using JPL algorithms (Williams, 2018).
-- **Raster processing**: Computes zonal statistics (mean, sum, count) of SWOT raster variables (WSE, water area) within waterbody polygons with quality flag filtering.
+- **Raster processing**: (Not Maintained) Computes zonal statistics (mean, sum, count) of SWOT raster variables (WSE, water area) within waterbody polygons with quality flag filtering.
 - **Automatic data download**: Optionally downloads SWOT data via NASA Earthdata using `earthaccess`, with temporal and spatial filtering based on your shapefile extent.
 - **Time series output**: Produces per-feature CSV time series and plots.
 
@@ -29,12 +29,19 @@ python -c "import earthaccess; earthaccess.login(persist=True)"
 
 Edit `config.yaml` to set:
 
-- **paths**: Point `data_dir` to your working directory, `swot_dir` to your SWOT data, `vector_file` to your shapefile, and `output_dir` to where you want results.
+- **paths**:
+  - `swot_dir`: Directory containing SWOT `.nc` files (or where earthaccess will download them)
+  - `vector_file`: Path to your waterbody shapefile
+  - `output_dir`: Where results (CSVs, plots) will be saved
 - **processing.data_product**: Choose `SWOT_L2_HR_PIXC_2.0` for pixel clouds or `SWOT_L2_HR_RASTER_2.0` for rasters.
 - **processing.is_data_predownloaded**: Set `true` if you already have the data, `false` to download via earthaccess.
-- **processing.temporal_range**: Start/end dates and optionally excluded months (for downloads).
-- **processing.pixc_settings**: PIXC-specific options (dark water inclusion, outlier removal, elevation bounds).
-- **processing.quality**: Raster-specific quality thresholds.
+- **processing.temporal_range**: Start/end dates and optionally excluded months (for downloads only).
+- **processing.pixc_settings**:
+  - `feature_ids`: List of feature IDs to process (empty means all)
+  - `include_dark_water`: Whether to include dark water pixels (classification class 5)
+  - `remove_outliers`: Whether to remove elevation outliers using 1.5*IQR method
+  - `elevation_min`/`elevation_max`: Optional elevation bounds (meters)
+- **processing.quality**: Raster-specific quality thresholds (not maintained).
 
 ### 4. Prepare your shapefile
 
