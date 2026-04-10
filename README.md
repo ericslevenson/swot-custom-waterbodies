@@ -17,15 +17,7 @@ Process SWOT satellite data (Pixel Cloud or Raster products) for user-defined wa
 pip install -r requirements.txt
 ```
 
-### 2. NASA Earthdata authentication
-
-If downloading data (rather than using pre-downloaded files), you need NASA Earthdata credentials. Run once:
-
-```bash
-python -c "import earthaccess; earthaccess.login(persist=True)"
-```
-
-### 3. Configure
+### 2. Configure
 
 Edit `config.yaml` to set:
 
