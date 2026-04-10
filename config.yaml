@@ -1,0 +1,51 @@
+paths:
+  data_dir: "/Users/ericlevenson/University of Oregon Dropbox/Eric Levenson/SWOT" # working directory
+  raw_dir: ${paths.data_dir}/data/raw 
+  interim_dir: ${paths.data_dir}/data/interim
+  processed_dir: ${paths.data_dir}/data/processed
+  swot_dir: ${paths.raw_dir}/pixel_clouds/petersville_pixc # Directory for SWOT data (either raster or PIXC)
+  vector_file: ${paths.raw_dir}/prior_shapefiles/alpod/petersville_ALPOD.shp
+  output_dir: ${paths.interim_dir}/pixelcloud_timeseries/petersville
+
+processing:
+  id_field: id
+  # Choose data product to process: SWOT_L2_HR_RASTER_2.0 or SWOT_L2_HR_PIXC_2.0 or D
+  data_product: SWOT_L2_HR_PIXC_D
+  is_data_predownloaded: false # true means you have the data, false means go get it
+  produce_time_series: true # or false
+  
+  # Temporal range for downloads only
+  temporal_range:
+    start_date: '2025-07-15'
+    end_date: '2025-09-30'
+    excluded_months:   # Exclude May through September
+  
+  # PIXC-specific processing settings
+  pixc_settings:
+    process_by_feature: true  # Process one feature across all observations
+    feature_ids:   # Features to process (empty means all)
+    include_dark_water: true
+    remove_outliers: true
+    elevation_min:   # Minimum elevation to include (meters) - can be null
+    elevation_max:  # Maximum elevation to include (meters) - can be null
+  
+  # Raster-specific quality settings
+  quality:
+    water_area_qual: 2
+    wse_qual: 2
+    water_area_min: 0
+    water_area_max: 10000
+    cross_track_min: -5000
+    cross_track_max: 5000
+    min_water_area: 100
+    min_valid_pixels: 1
+  
+  # Raster processing settings
+  clip_vectors: false
+  variables:
+    - water_area
+    - wse
+  stats:
+    - mean
+    - sum
+    - count
