@@ -9,5 +9,6 @@ matplotlib
 tqdm
 rtree
 h5netcdf
+h5py
 pyyaml
 earthaccess
